@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Form</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #eef2f7;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      width: 320px;
+      text-align: center;
+    }
+
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 10px 0;
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #4a90e2;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    #message {
+      margin-top: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #ff3b2f;
+      display: none;
+      animation: pop 0.8s ease;
+    }
+
+    #loader {
+      display: none;
+      font-size: 18px;
+      margin-top: 20px;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0); }
+      100% { transform: scale(1); }
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      width: 40px;
+      height: 60px;
+      border-radius: 50%;
+      animation: float 6s infinite ease-in;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-120vh); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Basic Info Form</h2>
+    <input type="text" id="nameInput" placeholder="Enter your name">
+    <button onclick="startProcess()">Submit</button>
+    <div id="loader">Processing...</div>
+    <div id="message"></div>
+  </div>
+
+  <audio id="song" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+  <script>
+    function startProcess() {
+      const name = document.getElementById('nameInput').value;
+      if (name.trim() === '') {
+        alert('Please enter your name');
+        return;
+      }
+
+      document.getElementById('loader').style.display = 'block';
+
+      setTimeout(() => {
+        showMessage(name);
+      }, 2000);
+    }
+
+    function showMessage(name) {
+      document.title = name;
+
+      const msg = document.getElementById('message');
+      msg.innerText = `🎂 Happy Birthday, ${name}! 🎉`;
+      msg.style.display = 'block';
+
+      document.getElementById('loader').style.display = 'none';
+
+      createBalloons();
+      playMusic();
+    }
+
+    function createBalloons() {
+      for (let i = 0; i < 15; i++) {
+        const balloon = document.createElement('div');
+        balloon.classList.add('balloon');
+        balloon.style.left = Math.random() * 100 + 'vw';
+        balloon.style.backgroundColor = randomColor();
+        balloon.style.animationDuration = (4 + Math.random() * 3) + 's';
+        document.body.appendChild(balloon);
+      }
+    }
+
+    function randomColor() {
+      const colors = ['#ff4d4d', '#ffcc00', '#66ff66', '#66ccff', '#ff99cc'];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    function playMusic() {
+      const song = document.getElementById('song');
+      song.play();
+    }
+  </script>
+
+</body>
+</html>
